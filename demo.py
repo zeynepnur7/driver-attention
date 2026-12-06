@@ -2,7 +2,16 @@ import time
 
 import cv2 as cv
 
-from fatigue import FatigueMonitor
+from fatigue import FatigueMonitor, MonitorConfig, StateEstimator, ScoringConfig
+
+COLORS = {
+    "ALERT": (0, 255, 0),
+    "DISTRACTED": (0, 140, 255),
+    "DROWSY": (0, 165, 255),
+    "CRITICAL": (0, 0, 255),
+    "NO_FACE": (150, 150, 150),
+    "CALIBRATING": (0, 255, 255),
+}
 
 
 def put(frame, text, y, color=(255, 255, 255)):
@@ -14,17 +23,24 @@ def main():
     if not cap.isOpened():
         raise RuntimeError("Kamera açılamadı")
 
-    with FatigueMonitor() as monitor:
+    estimator = StateEstimator(ScoringConfig(
+        microsleep_min_drowsy_s=10,
+        microsleep_decay_s=8,
+        drowsy_exit=35,
+    ))                    
+
+    with FatigueMonitor(MonitorConfig(perclos_window_seconds=15)) as monitor:
         while True:
             ret, frame = cap.read()
             if not ret:
                 break
 
             t0 = time.perf_counter()
-            res = monitor.process(frame)             # aynalanmamış kare
+            res = monitor.process(frame)              # aynalanmamış kare
+            res = estimator.update(res)               # YENİ
             latency_ms = (time.perf_counter() - t0) * 1000
 
-            view = cv.flip(frame, 1)                 # aynalama sadece ekran için
+            view = cv.flip(frame, 1)                  # aynalama sadece ekran için
             h, w = view.shape[:2]
 
             if res["landmarks"]:
@@ -59,6 +75,15 @@ def main():
                 if head["look_away"]:
                     put(view, "UYARI: DIKKAT DAGINIK", 190, (0, 140, 255))
 
+            # YENİ: durum ve skorlar
+            sc = res["scores"]
+            put(view, f"DURUM: {res['state']}", 220, COLORS[res["state"]])
+            if sc["fatigue"] is not None:
+                put(view, f"Yorgunluk {sc['fatigue']}  Dikkat dagin. {sc['distraction']}", 250)
+            parts = res.get("score_parts")
+            if parts:
+                put(view, f"P{parts['perclos']} M{parts['microsleep']} B{parts['head_down']} "
+                          f"bekleme {parts['hold_left']}s", 280, (200, 200, 200))
             put(view, f"{latency_ms:.1f} ms/kare", h - 40, (200, 200, 200))
             put(view, "r: yeniden kalibre et  q: cikis", h - 15, (200, 200, 200))
             cv.imshow("FatigueMonitor", view)
@@ -68,6 +93,7 @@ def main():
                 break
             elif key == ord("r"):
                 monitor.reset()
+                estimator.reset()                     # YENİ
 
     cap.release()
     cv.destroyAllWindows()
