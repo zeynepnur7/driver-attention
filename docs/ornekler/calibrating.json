@@ -1,0 +1,37 @@
+{
+  "t": 0.0,
+  "status": "calibrating",
+  "eyes": {
+    "ear": 0.2824,
+    "closed": false,
+    "closed_duration": 0.0,
+    "blink_count": 0,
+    "microsleep": false,
+    "microsleep_count": 0
+  },
+  "perclos": {
+    "value": 0.0,
+    "ready": false,
+    "covered_seconds": 0.0
+  },
+  "head": {
+    "pitch": null,
+    "yaw": null,
+    "roll": null,
+    "head_down": false,
+    "head_down_duration": 0.0,
+    "look_away": false,
+    "look_away_duration": 0.0
+  },
+  "calibration": {
+    "active": true,
+    "progress": 0.0,
+    "ear_threshold": null
+  },
+  "scores": {
+    "fatigue": null,
+    "distraction": null
+  },
+  "state": "CALIBRATING",
+  "alerts": []
+}

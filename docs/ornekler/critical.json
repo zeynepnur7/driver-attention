@@ -1,0 +1,45 @@
+{
+  "t": 7.406,
+  "status": "tracking",
+  "eyes": {
+    "ear": 0.0147,
+    "closed": true,
+    "closed_duration": 1.0,
+    "blink_count": 0,
+    "microsleep": true,
+    "microsleep_count": 1
+  },
+  "perclos": {
+    "value": 0.43,
+    "ready": false,
+    "covered_seconds": 2.4
+  },
+  "head": {
+    "pitch": 0.6,
+    "yaw": -0.9,
+    "roll": 0.3,
+    "head_down": false,
+    "head_down_duration": 0.0,
+    "look_away": false,
+    "look_away_duration": 0.0
+  },
+  "calibration": {
+    "active": false,
+    "progress": 1.0,
+    "ear_threshold": 0.2057
+  },
+  "score_parts": {
+    "perclos": 0,
+    "microsleep": 25,
+    "head_down": 0,
+    "hold_left": 30.0
+  },
+  "scores": {
+    "fatigue": 25,
+    "distraction": 0
+  },
+  "state": "CRITICAL",
+  "alerts": [
+    "microsleep"
+  ]
+}
