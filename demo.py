@@ -1,6 +1,6 @@
 import time
-import json
-import os
+# import json
+# import os
 
 import cv2 as cv
 
@@ -26,7 +26,7 @@ def main():
         raise RuntimeError("Kamera açılamadı")
 
     estimator = StateEstimator()                    
-    saved_states = set()
+    # saved_states = set()
     with FatigueMonitor(MonitorConfig(perclos_window_seconds=15)) as monitor:
         while True:
             ret, frame = cap.read()
@@ -36,12 +36,12 @@ def main():
             t0 = time.perf_counter()
             res = monitor.process(frame)              # aynalanmamış kare
             res = estimator.update(res)               
-            if res["state"] not in saved_states and res["state"] != "NO_FACE":
-                saved_states.add(res["state"])
-                os.makedirs("docs/ornekler", exist_ok=True)
-                sample = {k: v for k, v in res.items() if k != "landmarks"}
-                with open(f"docs/ornekler/{res['state'].lower()}.json", "w") as f:
-                    json.dump(sample, f, indent=2)
+            # if res["state"] not in saved_states and res["state"] != "NO_FACE":
+            #     saved_states.add(res["state"])
+            #     os.makedirs("docs/examples", exist_ok=True)
+            #     sample = {k: v for k, v in res.items() if k != "landmarks"}
+            #     with open(f"docs/examples/{res['state'].lower()}.json", "w") as f:
+            #         json.dump(sample, f, indent=2)
             latency_ms = (time.perf_counter() - t0) * 1000
 
             view = cv.flip(frame, 1)                  # aynalama sadece ekran için

@@ -164,6 +164,7 @@ class FatigueMonitor:
         out = {
             "t": round(t, 3),
             "status": "no_face",
+            "face_detected": False,
             "eyes": {"ear": None, "closed": False, "closed_duration": 0.0},
             "perclos": {"value": 0.0, "ready": False, "covered_seconds": 0.0},
             "head": {"pitch": None, "yaw": None, "roll": None,
@@ -179,7 +180,7 @@ class FatigueMonitor:
             left = [(lms[i].x * w, lms[i].y * h) for i in LEFT_EYE]
             cur_ear = (ear(right) + ear(left)) / 2.0
             raw = rotation_to_euler(np.array(mats[0])[:3, :3])
-
+            out["face_detected"] = True
             out["eyes"]["ear"] = round(cur_ear, 4)
             out["landmarks"] = {   # 0-1 normalize, çizim için
                 "right_eye": [[lms[i].x, lms[i].y] for i in RIGHT_EYE],
