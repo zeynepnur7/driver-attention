@@ -8,9 +8,12 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/CockpitScene.unity
     guid: 776aaa0720b144c699c2293fcabb5c10
+  - enabled: 1
+    path: Assets/Scenes/CockpitScene_3D.unity
+    guid: 759d622e1e5f143f0ac630368397f68a
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

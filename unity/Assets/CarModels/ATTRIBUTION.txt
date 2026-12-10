@@ -1,0 +1,7 @@
+Model: Modern Car Interior (Light FBX)
+Source: Grab3D
+URL: https://grab3d.com/models/vehicles/modern-car-interior/
+License: CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Used in the Driver Attention Digital Twin project.

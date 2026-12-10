@@ -6,7 +6,7 @@ mergeInto(LibraryManager.library, {
             return;
         }
 
-        var socket = new WebSocket("ws://127.0.0.1:8765");
+        var socket = new WebSocket("ws://127.0.0.1:8000/ws/live");
         window.driverAttentionSocket = socket;
 
         socket.onopen = function () {
