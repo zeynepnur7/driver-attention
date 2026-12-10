@@ -12,7 +12,7 @@ public class HeadRotationController : MonoBehaviour
     void Update()
     {
         Quaternion targetRotation =
-            Quaternion.Euler(pitch, yaw, roll);
+            Quaternion.Euler(pitch, -yaw, roll);
 
         transform.localRotation = Quaternion.Slerp(
             transform.localRotation,

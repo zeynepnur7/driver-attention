@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -6,9 +5,13 @@ public class AlertIndicatorController : MonoBehaviour
 {
     public enum AlertState
     {
-        Normal,
-        Caution,
-        Critical
+        Normal = 0,
+        Caution = 1,
+        Critical = 2,
+        Calibrating = 3,
+        Distracted = 4,
+        Drowsy = 5,
+        NoFace = 6
     }
 
     public Image indicatorImage;
@@ -24,24 +27,66 @@ public class AlertIndicatorController : MonoBehaviour
             case AlertState.Normal:
                 indicatorImage.color = Color.green;
                 break;
+
             case AlertState.Caution:
+            case AlertState.Distracted:
                 indicatorImage.color = Color.yellow;
                 break;
+
+            case AlertState.Drowsy:
+                indicatorImage.color = new Color(1f, 0.5f, 0f);
+                break;
+
             case AlertState.Critical:
                 indicatorImage.color = Color.red;
+                break;
+
+            case AlertState.NoFace:
+                indicatorImage.color = Color.gray;
+                break;
+
+            case AlertState.Calibrating:
+                indicatorImage.color = Color.clear;
                 break;
         }
     }
 
     public void SetAlertState(string state)
     {
-        if (System.Enum.TryParse(state, true, out AlertState parsed))
+        switch (state?.ToUpperInvariant())
         {
-            currentState = parsed;
-        }
-        else
-        {
-            Debug.LogWarning("Unknown alert state: " + state);
+            case "ALERT":
+            case "NORMAL":
+                currentState = AlertState.Normal;
+                break;
+
+            case "CAUTION":
+                currentState = AlertState.Caution;
+                break;
+
+            case "DISTRACTED":
+                currentState = AlertState.Distracted;
+                break;
+
+            case "DROWSY":
+                currentState = AlertState.Drowsy;
+                break;
+
+            case "CRITICAL":
+                currentState = AlertState.Critical;
+                break;
+
+            case "NO_FACE":
+                currentState = AlertState.NoFace;
+                break;
+
+            case "CALIBRATING":
+                currentState = AlertState.Calibrating;
+                break;
+
+            default:
+                Debug.LogWarning("Unknown alert state: " + state);
+                break;
         }
     }
 }
